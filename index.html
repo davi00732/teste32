@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.11.2/css/all.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Koulen&family=PT+Sans&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>As Sete Taças</title>
+  </head>
+
+  <body>
+    <div class="bg-animated"></div>
+    <div class="wrapper" data-slide="wrapper">
+      <div class="slide-wrapper">
+        <button
+          class="slide-nav-button slide-nav-left fas-solid fas fa-angle-left"
+          data-slide="slide-nav-left"
+        ></button>
+        <button
+          class="slide-nav-button slide-nav-right fas-solid fas fa-angle-right"
+          data-slide="slide-nav-right"
+        ></button>
+        <div class="slide-list" data-slide="slide-list">
+          <div class="slide-item" data-index="0">
+            <div class="content">
+              <img src="Anjo 1.png" alt="Alef א" />
+              <div class="slide-description">
+                <h3>Alef א</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="1">
+            <div class="content">
+              <img src="Anjo 2.png" alt="Bet ב" />
+              <div class="slide-description">
+                <h3>Bet ב</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="2">
+            <div class="content">
+              <img src="Anjo 3.png" alt="Gimel ג" />
+              <div class="slide-description">
+                <h3>Gimel ג</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="3">
+            <div class="content">
+              <img src="Anjo 4.png" alt="Dalet ד" />
+              <div class="slide-description">
+                <h3>Dalet ד</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="4">
+            <div class="content">
+              <img src="Anjo 5.png" alt="He ה" />
+              <div class="slide-description">
+                <h3>He ה</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="5">
+            <div class="content">
+              <img src="Anjo 6.png" alt="Vav l" />
+              <div class="slide-description">
+                <h3>Vav l</h3>
+              </div>
+            </div>
+          </div>
+          <div class="slide-item" data-index="6">
+            <div class="content">
+              <img src="Anjo 7.png" alt="Zayin ז" />
+              <div class="slide-description">
+                <h3>Zayin ז</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-controls" data-slide="controls">
+          <button
+            class="slide-control-button fas fa-circle-notch active"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+          <button
+            class="slide-control-button fas fa-circle-notch"
+            data-slide="control-button"
+          ></button>
+        </div>
+      </div>
+    </div>
+    <script src="slides.js" defer></script>
+    <script>
+      const slider = document.querySelector(".slide-list");
+
+      let pressed = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      slider.addEventListener("mousedown", (e) => {
+        pressed = true;
+        startX = e.pageX;
+        startScroll = slider.scrollLeft;
+        slider.classList.add("dragging");
+      });
+
+      window.addEventListener("mouseup", () => {
+        pressed = false;
+        slider.classList.remove("dragging");
+      });
+
+      slider.addEventListener("mousemove", (e) => {
+        if (!pressed) return;
+        e.preventDefault();
+        slider.scrollLeft = startScroll - (e.pageX - startX);
+      });
+    </script>
+  </body>
+</html>
